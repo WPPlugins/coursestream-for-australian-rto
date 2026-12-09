@@ -1,0 +1,1019 @@
+/* ==========================================================================
+   RTO Course API Full Combined Stylesheet (Marquee Ticker, Catalog Grid & Table)
+   ========================================================================== */
+
+/* Universal Reset to force layout boundaries */
+.rto-ticker-wrapper,
+.rto-ticker-wrapper *,
+.rto-grid-container,
+.rto-grid-container *,
+.rto-course-table-wrapper,
+.rto-course-table-wrapper * {
+    box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   Ticker Marquee Styles Only (Exact Zoomed Match)
+   ========================================================================== */
+
+.rto-ticker-wrapper {
+    width: 100% !important;
+    overflow: hidden !important;
+    padding: 10px 0 !important;
+    box-sizing: border-box !important;
+}
+
+.rto-ticker-track {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+    width: max-content !important;
+    animation: rtoMarqueeLinear var(--csar-ticker-duration, 35s) linear infinite !important;
+}
+
+.rto-ticker-wrapper:hover .rto-ticker-track {
+    animation-play-state: paused !important;
+}
+
+@keyframes rtoMarqueeLinear {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.rto-ticker-card {
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    background: #e2f1fc !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    min-width: 410px !important;
+    max-width: 580px !important;
+    box-sizing: border-box !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Muted slate-blue curved corner backdrop behind the calendar box */
+.rto-ticker-card::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 68px !important;
+    height: 100% !important;
+    background: #bed2e4 !important;
+    border-radius: 0 46px 46px 0 / 0 55% 55% 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+/* Left Split Date Badge: Navy top without border + White bottom with blue border */
+.rto-card-calendar {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 54px !important;
+    min-width: 54px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    text-align: center !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+}
+
+.rto-cal-day {
+    position: relative !important;
+    background: #04183b !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    padding: 10px 0 11px 0 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.rto-cal-notch {
+    position: absolute !important;
+    bottom: -1px !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 6px !important;
+    display: block !important;
+}
+
+.rto-cal-month {
+    background: #ffffff !important;
+    color: #04183b !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    padding: 4px 0 6px 0 !important;
+    border-left: 1.5px solid #2e9ae8 !important;
+    border-right: 1.5px solid #2e9ae8 !important;
+    border-bottom: 1.5px solid #2e9ae8 !important;
+    border-radius: 0 0 8px 8px !important;
+}
+
+/* Center Course Title & Location */
+.rto-card-body {
+    position: relative !important;
+    z-index: 1 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 8px !important;
+}
+
+.rto-course-title {
+    max-width: 270px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.38 !important;
+    color: #04183b !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.rto-course-meta {
+    isplay: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+}
+.rto-meta-item {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+.rto-course-meta .rto-meta-item + .rto-meta-item {
+    padding-left: 12px !important;
+    border-left: 1px solid #cbd5e1 !important;
+}
+
+.rto-meta-item.rto-location {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    color: #04183b !important;
+    font-weight: 500 !important;
+}
+
+/* Right Action Column */
+.rto-card-action {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding-left: 16px !important;
+    border-left: 1px solid #cce3f6 !important;
+}
+
+.rto-book-btn {
+    display: inline-block !important;
+    background: #1791e6 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    padding: 7px 16px !important;
+    border-radius: 5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    transition: background 0.15s ease !important;
+}
+
+.rto-book-btn:hover {
+    background: #0f7cc9 !important;
+    color: #ffffff !important;
+}
+
+.rto-fee-display {
+    display: inline-block !important;
+    background: #ffffff !important;
+    color: #1791e6 !important;
+    border: none !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    padding: 6px 14px !important;
+    border-radius: 5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+
+/* ==========================================================================
+   Courses Grid Styles Only (Exact Screenshot Design Match)
+   ========================================================================== */
+
+.rto-grid-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 24px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.rto-course-grid-card {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    box-sizing: border-box !important;
+}
+
+/* Flush Dark Navy Top Header Bar */
+.rto-grid-card-ribbon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #04183b !important;
+    color: #ffffff !important;
+    padding: 14px 18px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+.rto-ribbon-name {
+    color: #ffffff !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* White Card Interior */
+.rto-grid-card-body {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    padding: 0 18px 22px 18px !important;
+}
+
+/* Inset Rounded Hero Image */
+.rto-grid-card-image-box {
+    width: 100% !important;
+    height: 185px !important;
+    border-radius: 0 0 12px 12px !important;
+    overflow: hidden !important;
+    margin-bottom: 18px !important;
+    background: #f1f5f9 !important;
+}
+
+.rto-grid-card-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+/* Course Code, Blue Title & Large Price */
+.rto-grid-code-lbl {
+    display: block !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #04183b !important;
+    letter-spacing: 0.02em !important;
+    margin-bottom: 4px !important;
+    text-transform: uppercase !important;
+}
+
+.rto-grid-main-title {
+    margin: 0 0 14px 0 !important;
+    padding: 0 !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    color: #1992e6 !important;
+}
+
+.rto-grid-price-display {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    color: #04183b !important;
+    margin-bottom: 16px !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* Crisp Bordered Campus Table */
+.rto-grid-table-wrap {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    margin-bottom: 0px !important;
+     margin-top: 4px !important;
+}
+
+.rto-grid-campus-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 0 !important;
+    font-size: 13.5px !important;
+    color: #04183b !important;
+}
+
+.rto-grid-campus-table th {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 11px 12px !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    border-right: 1px solid #e2e8f0 !important;
+}
+
+.rto-grid-campus-table th:last-child {
+    border-right: none !important;
+    text-align: right !important;
+}
+
+.rto-grid-campus-table td {
+    padding: 11px 12px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-right: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    font-weight: 400 !important;
+}
+
+.rto-grid-campus-table td:last-child {
+    border-right: none !important;
+}
+
+.rto-grid-campus-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.rto-td-fee {
+    text-align: right !important;
+    font-weight: 700 !important;
+    color: #04183b !important;
+}
+
+/* Bottom Pill CTA Row with Subtle Top Divider Line */
+.rto-grid-card-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 28px !important;
+    padding-top: 18px !important;
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+.rto-grid-cta-btn-book {
+    display: inline-block !important;
+    background: #1992e6 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 14px 36px !important;
+    border-radius: 9999px !important;
+    line-height: 1.2 !important;
+    transition: background 0.15s ease !important;
+}
+
+.rto-grid-cta-btn-book:hover {
+    background: #0f7cc9 !important;
+    color: #ffffff !important;
+}
+
+.rto-grid-cta-btn-details {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    color: #04183b !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    transition: color 0.15s ease !important;
+}
+
+.rto-grid-cta-btn-details:hover {
+    color: #1992e6 !important;
+}
+
+
+/* ==========================================================================
+   Course Details Table Styles Only (Exact Screenshot Match)
+   ========================================================================== */
+
+.rto-course-table-wrapper {
+    width: 100% !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.rto-course-details-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    color: #04183b !important;
+    font-size: 15px !important;
+}
+
+.rto-course-details-table thead th {
+    background: #ffffff !important;
+    color: #04183b !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    padding: 16px 18px !important;
+    border-top: none !important;
+    border-bottom: 1.5px solid #cbd5e1 !important;
+    border-right: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+
+.rto-course-details-table thead th:last-child {
+    border-right: none !important;
+}
+
+/* Header Column Alignments */
+.rto-th-campus {
+    text-align: left !important;
+    padding-left: 8px !important;
+}
+
+.rto-th-fee,
+.rto-th-reg {
+    text-align: center !important;
+}
+
+.rto-th-reg {
+    max-width: 210px !important;
+}
+
+.rto-th-dates {
+    text-align: left !important;
+    padding-left: 28px !important;
+}
+
+.rto-th-action {
+    text-align: right !important;
+    padding-right: 8px !important;
+}
+
+/* Table Body Rows */
+.rto-course-details-table tbody td {
+    background: #ffffff !important;
+    color: #04183b !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    padding: 18px 18px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-right: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+
+.rto-course-details-table tbody td:last-child {
+    border-right: none !important;
+}
+
+.rto-td-campus-name {
+    text-align: left !important;
+    padding-left: 8px !important;
+    font-weight: 400 !important;
+}
+
+.rto-td-total-fee {
+    text-align: center !important;
+    font-weight: 700 !important;
+}
+
+.rto-td-total-fee strong {
+    font-weight: 700 !important;
+}
+
+.rto-td-reg-fee {
+    text-align: center !important;
+    font-weight: 400 !important;
+}
+
+.rto-td-date-range {
+    text-align: left !important;
+    padding-left: 28px !important;
+    font-weight: 400 !important;
+    white-space: nowrap !important;
+}
+
+.rto-td-book-action {
+    text-align: right !important;
+    padding-right: 8px !important;
+    white-space: nowrap !important;
+}
+
+/* Pill-Shaped Book Now Button */
+.rto-table-book-btn {
+    display: inline-block !important;
+    background: #1992e6 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    padding: 11px 28px !important;
+    border-radius: 9999px !important;
+    transition: background 0.15s ease !important;
+}
+
+.rto-table-book-btn:hover {
+    background: #0f7cc9 !important;
+    color: #ffffff !important;
+}
+
+/* Responsive Mobile Stacking */
+@media (max-width: 768px) {
+    .rto-course-details-table thead {
+        display: none !important;
+    }
+
+    .rto-course-details-table tbody tr {
+        display: block !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 10px !important;
+        margin-bottom: 14px !important;
+        padding: 10px 14px !important;
+    }
+
+    .rto-course-details-table tbody td {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 10px 4px !important;
+        border-right: none !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        text-align: right !important;
+    }
+
+    .rto-course-details-table tbody td::before {
+        content: attr(data-label) !important;
+        font-weight: 600 !important;
+        color: #64748b !important;
+        text-align: left !important;
+    }
+
+    .rto-course-details-table tbody td:last-child {
+        border-bottom: none !important;
+        justify-content: flex-end !important;
+        padding-top: 12px !important;
+    }
+
+    .rto-course-details-table tbody td:last-child::before {
+        display: none !important;
+    }
+}
+
+
+/* -------------------------------------------------------------------------
+   4. Global Utilities & Responsive Framework Overrides
+   ------------------------------------------------------------------------- */
+.rto-ticker-error, .rto-grid-error, .rto-table-error,
+.rto-grid-empty, .rto-table-empty {
+    padding: 15px !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    font-family: sans-serif !important;
+}
+.rto-ticker-error, .rto-grid-error, .rto-table-error { background: #fff0f0 !important; color: #dc3232 !important; }
+.rto-grid-empty, .rto-table-empty { background: #f9fafb !important; color: #4b5563 !important; }
+
+@media screen and (max-width: 768px) {
+    /* Table collapse to block elements rules */
+    .rto-course-details-table, .rto-course-details-table thead, .rto-course-details-table tbody, 
+    .rto-course-details-table th, .rto-course-details-table td, .rto-course-details-table tr { 
+        display: block !important; 
+    }
+    .rto-course-details-table thead { display: none !important; }
+    .rto-course-details-table tr {
+        border: 1px solid #e5e7eb !important;
+        border-radius: 8px !important;
+        margin-bottom: 15px !important;
+        padding: 10px !important;
+        background: #fdfdfd !important;
+    }
+    .rto-course-details-table td { 
+        border: none !important;
+        padding: 8px 10px !important; 
+        text-align: right !important;
+        position: relative !important;
+        padding-left: 50% !important;
+    }
+    .rto-course-details-table td:before { 
+        content: attr(data-label) !important;
+        position: absolute !important;
+        left: 10px !important;
+        width: 45% !important;
+        text-align: left !important;
+        font-weight: 600 !important;
+        color: #4b5563 !important;
+    }
+    .rto-td-book-action { width: 100% !important; text-align: center !important; padding-left: 10px !important; margin-top: 10px !important; }
+    .rto-table-book-btn { width: 100% !important; }
+}
+
+@media screen and (max-width: 480px) {
+    /* Marquee cards micro scaling adjustment rules */
+    .rto-ticker-card { width: 310px !important; max-width: 310px !important; min-width: 310px !important; padding: 10px 12px !important; }
+    .rto-card-body { padding: 0 10px !important; }
+    .rto-course-title { font-size: 11px !important; }
+    .rto-fee-display { font-size: 14px !important; }
+    .rto-grid-container { grid-template-columns: 1fr !important; }
+    .rto-course-grid-card { width: 100% !important; }
+}
+
+/* ==========================================================================
+   RTO Course API Dashboard Control Center Panel Interface Styles
+   ========================================================================== */
+
+.rto-copy-shortcode-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 20px 0;
+}
+
+.rto-clickable-code {
+    background: #f0f6fc !important;
+    border: 1px dashed #a5c2eb !important;
+    color: #02224d !important;
+    padding: 8px 14px !important;
+    font-size: 14px !important;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    position: relative !important;
+    display: inline-block !important;
+    user-select: all !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.rto-clickable-code:hover {
+    background: #e1ecf7 !important;
+    border-color: #148ae3 !important;
+}
+
+.rto-copy-tooltip {
+    font-size: 11px !important;
+    background: #111827 !important;
+    color: #ffffff !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+    position: absolute !important;
+    bottom: 125% !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(5px) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.rto-copy-tooltip::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    margin-left: -4px !important;
+    border-width: 4px !important;
+    border-style: solid !important;
+    border-color: #111827 transparent transparent transparent !important;
+}
+
+.rto-clickable-code.copied .rto-copy-tooltip {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+.rto-hint-desc {
+    font-size: 12px !important;
+    color: #64748b !important;
+    margin: 0 !important;
+}
+
+.rto-dev-section { 
+    background: #ffffff; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 8px; 
+    padding: 20px; 
+    margin-bottom: 25px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+}
+
+.rto-code-block { 
+    background: #1e1e1e !important; 
+    color: #d4d4d4 !important; 
+    padding: 15px !important; 
+    border-radius: 6px !important; 
+    overflow-x: auto !important; 
+    font-family: Consolas, Monaco, monospace !important; 
+    font-size: 13px !important; 
+    line-height: 1.5 !important; 
+    margin: 10px 0 !important; 
+    display: block; 
+}
+
+/* ==========================================================================
+   v1.1.0 Additions: Grid Details Rows & Full Two-Column Course Details Card
+   ========================================================================== */
+
+/* Optional Class Time, Units & Footer Note inside Courses Grid Cards */
+.rto-grid-details-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: 12px !important;
+    padding: 14px 0 !important;
+    margin-bottom: 14px !important;
+    border-top: 1px solid #e2e8f0 !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+}
+
+.rto-details-lbl {
+    color: #0f172a !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+}
+
+.rto-details-val {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+    text-align: right !important;
+}
+
+.rto-grid-table-wrap {
+    margin-top: 12px !important;
+}
+
+.rto-grid-footer-notice {
+    margin: 16px 0 18px 0 !important;
+    font-size: 12.5px !important;
+    color: #0f172a !important;
+    line-height: 1.5 !important;
+}
+
+/* Full Two-Column Course Details Card ([csar_course_details]) */
+.csar-details-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    /*box-shadow: 0 2px 12px rgba(4, 24, 59, 0.05) !important;*/
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+.csar-details-header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 20px !important;
+    background: #04183b !important;
+    color: #ffffff !important;
+    padding: 15px 28px !important;
+}
+
+.csar-details-cat {
+    font-size: 16.5px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    line-height: 1.3 !important;
+}
+
+.csar-details-meta {
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #e2e8f0 !important;
+    line-height: 1.3 !important;
+}
+
+/* Top Split: Flush Left Hero Image + Right Intake Table */
+.csar-details-top-split {
+    display: grid !important;
+    grid-template-columns: 44% 56% !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+
+.csar-details-img-wrap {
+    position: relative !important;
+    width: 100% !important;
+    min-height: 290px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    background: #f1f5f9 !important;
+}
+
+/* Subtle white fade on the right edge of the hero photo matching the mockup */
+.csar-details-img-wrap::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 36px !important;
+    height: 100% !important;
+    /*background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95)) !important;*/
+    pointer-events: none !important;
+}
+
+.csar-details-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+.csar-details-right {
+    min-width: 0 !important;
+    padding: 16px 28px 12px 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+}
+
+/* Compact Table Spacing inside the Full Details Card */
+.csar-details-right .rto-course-details-table thead th {
+    padding: 12px 12px !important;
+    font-size: 13.5px !important;
+}
+
+.csar-details-right .rto-course-details-table tbody td {
+    padding: 11px 12px !important;
+    font-size: 13.5px !important;
+}
+
+.csar-details-right .rto-th-dates,
+.csar-details-right .rto-td-date-range {
+    padding-left: 16px !important;
+}
+
+.csar-details-right .rto-table-book-btn {
+    padding: 8px 20px !important;
+    font-size: 13px !important;
+}
+
+.csar-details-table-note {
+     margin: 14px 0 0 6px !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #334155 !important;
+    line-height: 1.5 !important;
+}
+
+/* Bottom Full-Width Content Section */
+.csar-details-bottom {
+    padding: 18px 28px 28px 28px !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.csar-details-title {
+    margin: 0 0 4px 0 !important;
+    padding: 0 !important;
+    font-size: 21px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    color: #1992e6 !important;
+}
+
+.csar-details-code {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #04183b !important;
+    letter-spacing: 0.02em !important;
+    margin-bottom: 12px !important;
+}
+
+.csar-details-from-price {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 5px !important;
+    margin-bottom: 16px !important;
+}
+
+.csar-from-lbl {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #04183b !important;
+}
+
+.csar-from-val {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #04183b !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.csar-details-bullets {
+    list-style: none !important;
+    margin: 0 0 22px 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+}
+
+.csar-details-bullets li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    color: #04183b !important;
+    margin: 0 !important;
+}
+
+.csar-bullet-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 2px !important;
+    flex-shrink: 0 !important;
+}
+
+.csar-details-left-cta {
+    margin-top: 6px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+.csar-details-view-btn {
+    display: inline-block !important;
+    background: #1992e6 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 11px 28px !important;
+    border-radius: 9999px !important;
+    line-height: 1.2 !important;
+    transition: background 0.15s ease !important;
+}
+
+.csar-details-view-btn:hover {
+    background: #0f7cc9 !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 960px) {
+    .csar-details-top-split {
+        grid-template-columns: 1fr !important;
+    }
+
+    .csar-details-img-wrap {
+        min-height: 220px !important;
+    }
+
+    .csar-details-img-wrap::after {
+        display: none !important;
+    }
+
+    .csar-details-right {
+        padding: 16px 18px !important;
+    }
+
+    .csar-details-bottom {
+        padding: 16px 18px 24px 18px !important;
+    }
+}
+
+.rto-grid-campus-table th:nth-child(2),
+.rto-grid-campus-table td:nth-child(2),
+.rto-grid-campus-table th:last-child,
+.rto-grid-campus-table td.rto-td-fee {
+    text-align: center !important;
+}

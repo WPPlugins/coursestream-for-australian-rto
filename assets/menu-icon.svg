@@ -1,0 +1,89 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Definitions for Gradients and Filters -->
+  <defs>
+    <!-- Background Gradient (Corporate Australian Deep Navy to Teal) -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F2027" />
+      <stop offset="50%" stop-color="#203A43" />
+      <stop offset="100%" stop-color="#2C5364" />
+    </linearGradient>
+
+    <!-- Course Stream Path Gradient (Gold/Ochre Transition) -->
+    <linearGradient id="streamGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="50%" stop-color="#F39C12" />
+      <stop offset="100%" stop-color="#F1C40F" />
+    </linearGradient>
+
+    <!-- Mortarboard Cap Gradient -->
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CFD8DC" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow for depth -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Base Badge Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bgGrad)" />
+
+  <!-- Outer Elegant Border Ring -->
+  <circle cx="256" cy="256" r="236" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.15" />
+  <circle cx="256" cy="256" r="226" fill="none" stroke="url(#streamGrad)" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="12 6" />
+
+  <!-- Southern Cross Contextual Accents (Australian Context) -->
+  <g fill="#FFFFFF" opacity="0.35">
+    <!-- Alpha Crucis -->
+    <polygon points="410,120 413,126 420,127 414,132 416,139 410,135 404,139 406,132 400,127 407,126" />
+    <!-- Beta Crucis -->
+    <polygon points="435,155 437,160 443,161 438,165 439,171 435,168 431,171 432,165 427,161 433,160" />
+    <!-- Gamma Crucis -->
+    <polygon points="390,90 392,94 397,95 393,98 394,103 390,100 386,103 387,98 383,95 388,94" />
+    <!-- Delta Crucis -->
+    <polygon points="450,115 451,119 456,120 452,123 453,127 450,125 447,127 448,123 444,120 449,119" />
+  </g>
+
+  <!-- THE ICON GRAPHIC SYSTEM -->
+  <g filter="url(#dropShadow)">
+    
+    <!-- 1. The Stream Paths (Syllabus/Framework Ribbon) -->
+    <!-- Lower Stream Layer (Foundation) -->
+    <path d="M 100,380 C 160,380 180,330 240,330 C 300,330 320,380 412,380" 
+          fill="none" stroke="url(#streamGrad)" stroke-width="12" stroke-linecap="round" opacity="0.4" />
+
+    <!-- Main Stream Layer (Progression Line to Success) -->
+    <path d="M 100,350 C 160,350 180,290 256,290 C 332,290 352,350 412,350" 
+          fill="none" stroke="url(#streamGrad)" stroke-width="20" stroke-linecap="round" />
+
+    <!-- 2. The Course Stream Steps/Milestones -->
+    <circle cx="140" cy="330" r="10" fill="#FFFFFF" />
+    <circle cx="200" cy="305" r="10" fill="#FFFFFF" />
+    <circle cx="312" cy="305" r="10" fill="#FFFFFF" />
+    <circle cx="372" cy="330" r="10" fill="#FFFFFF" />
+
+    <!-- 3. The Cap / RTO Educational Attainment Structure -->
+    <!-- Cap Under-base (The Skull Cap Wall) -->
+    <path d="M 196,210 L 196,240 C 196,265 216,275 256,275 C 296,275 316,265 316,240 L 316,210 Z" 
+          fill="#1A3644" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" />
+    
+    <!-- Graduation Cap Diamond (The Apex of the Stream) -->
+    <polygon points="256,140 376,185 256,230 136,185" 
+             fill="url(#capGrad)" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Inner Core Diamond Accent -->
+    <polygon points="256,155 346,185 256,215 166,185" 
+             fill="#203A43" opacity="0.15" />
+
+    <!-- Tassel Ring -->
+    <circle cx="256" cy="185" r="5" fill="#F1C40F" />
+
+    <!-- Tassel Ribbon & Fringe -->
+    <path d="M 256,185 C 230,190 205,215 200,235" 
+          fill="none" stroke="#F39C12" stroke-width="5" stroke-linecap="round" />
+    <polygon points="195,235 205,235 200,250" fill="#D4AF37" />
+
+  </g>
+</svg>
