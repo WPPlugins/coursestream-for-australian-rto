@@ -12,10 +12,28 @@ final class ShortcodeCourses
 
     public static function render_grid(array $atts = []): string
     {
+        $clean    = shortcode_atts(['codes' => ''], $atts, 'csar_courses_grid');
+        $codesRaw = trim((string) $clean['codes']);
+
+        $filterCodes = [];
+        if ($codesRaw !== '') {
+            $filterCodes = array_values(array_filter(array_map(
+                static fn (string $c): string => strtoupper(trim($c)),
+                explode(',', $codesRaw)
+            )));
+        }
+
         try {
             $service  = Plugin::get_course_service();
             $response = $service->courses();
             $courses  = $response['courses'] ?? [];
+
+            if (!empty($filterCodes)) {
+                $courses = array_values(array_filter(
+                    $courses,
+                    static fn (array $c): bool => in_array(strtoupper((string) ($c['courseCode'] ?? '')), $filterCodes, true)
+                ));
+            }
 
             // Merge admin Course Customizations into each course item
             $overrides = Settings::get_course_overrides();
@@ -26,8 +44,8 @@ final class ShortcodeCourses
                 }
             }
             unset($courseItem);
-
             $courses = apply_filters('csar_courses_grid_data', $courses);
+
         } catch (\Exception $e) {
             return '<div class="rto-grid-error">Course Catalog is temporarily unavailable.</div>';
         }
@@ -88,7 +106,7 @@ final class ShortcodeCourses
                     $detailsUrl = $courseBookUrl;
                 }
                 ?>
-                <div class="rto-course-grid-card">
+                <div class="rto-course-grid-card" data-course-code="<?php echo esc_attr(strtoupper($courseCode)); ?>">
                     <div class="rto-grid-card-ribbon">
                         <span class="rto-ribbon-name"><?php echo esc_html($headerTitle); ?></span>
                         <?php if ($ribbonMeta !== '') : ?>

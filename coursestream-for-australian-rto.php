@@ -3,7 +3,7 @@
  * Plugin Name:       CourseStream for Australian RTO
  * Plugin URI:        https://abinrimal.github.io
  * Description:       An enterprise-grade, high-performance integration engine designed to connect WordPress natively with upstream training systems via an Open API framework.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 5.6
  * Requires PHP:      8.0
  * Author:            Abin Rimal

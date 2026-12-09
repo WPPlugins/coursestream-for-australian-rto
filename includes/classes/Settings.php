@@ -474,17 +474,56 @@ final class Settings
                     </div>
                 </div>
 
-            <?php elseif ($active_tab === 'courses_grid') : ?>
-                <div class="card" style="max-width: 100%; margin-top: 0; padding: 20px;">
-                    <h2>Live Catalog Shortcode Renderer</h2>
-                    <div class="rto-copy-shortcode-container">
-                        <div class="rto-clickable-code" title="Click to Copy Shortcode">[csar_courses_grid]<span class="rto-copy-tooltip">Copied!</span></div>
-                        <p class="rto-hint-desc">Click to Copy</p>
+            <?php elseif ($active_tab === 'courses_grid') : 
+                    $grid_courses = [];
+                    try {
+                        $resp         = Plugin::get_course_service()->courses();
+                        $grid_courses = $resp['courses'] ?? [];
+                    } catch (\Exception $e) {
+                        $grid_courses = [];
+                    }
+                    ?>
+                    <div class="rto-preview-controls" style="margin-bottom: 18px; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+                        <strong style="display: block; margin-bottom: 10px; color: #04183b;">Courses to Display:</strong>
+                        <label style="margin-right: 18px; cursor: pointer;">
+                            <input type="radio" name="csar_grid_filter_mode" value="all" checked /> All Active Courses
+                        </label>
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="csar_grid_filter_mode" value="specific" /> Specific Courses
+                        </label>
+
+                        <div id="csar-grid-specific-wrap" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                            <?php if (!empty($grid_courses)) : ?>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px;">
+                                    <?php foreach ($grid_courses as $gc) :
+                                        $g_code = strtoupper((string) ($gc['courseCode'] ?? ''));
+                                        $g_name = (string) ($gc['courseName'] ?? '');
+                                        if ($g_code === '') {
+                                            continue;
+                                        }
+                                        ?>
+                                        <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer;">
+                                            <input type="checkbox" class="csar-grid-code-cb" value="<?php echo esc_attr($g_code); ?>" checked />
+                                            <span><strong><?php echo esc_html($g_code); ?></strong> — <?php echo esc_html($g_name); ?></span>
+                                        </label>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php else : ?>
+                                <p style="margin: 0; color: #64748b; font-size: 13px;">No active courses loaded from API.</p>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                    <div style="background: #f1f5f9; padding: 15px; border: 1px dashed #cbd5e1; border-radius: 8px;">
+
+                    <div class="rto-shortcode-box" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <label for="csar-grid-shortcode-input" style="font-weight: 600; color: #04183b;">Shortcode:</label>
+                        <input type="text" id="csar-grid-shortcode-input" value="[csar_courses_grid]" readonly class="regular-text code" style="background: #f1f5f9;" />
+                        <button type="button" class="button csar-copy-shortcode" data-target="#csar-grid-shortcode-input">Copy Shortcode</button>
+                    </div>
+
+                    <div class="rto-live-preview-area">
                         <?php echo do_shortcode('[csar_courses_grid]'); ?>
                     </div>
-                </div>
+
 
             <?php elseif ($active_tab === 'course_details') :
                 $available_courses = [];

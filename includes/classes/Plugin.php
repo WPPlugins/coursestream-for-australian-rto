@@ -47,7 +47,7 @@ class Plugin
         $vendor = new Vendor(
             (string) Settings::get('csar_base_url'),
             (int) Settings::get('timeout'),
-            'WordPress/' . get_bloginfo('version') . '; ' . home_url() // Clean, dynamic WordPress core User-Agent
+            'WordPress/' . get_bloginfo('version') . '; ' . home_url()  
         );
 
         return new Courses($config, $vendor);
@@ -59,7 +59,7 @@ class Plugin
             'csar-style-css',
             plugins_url('assets/css/style.css', CSAR_PLUGIN_FILE),
             [],
-            '1.1.0'
+            '1.1.1'
         );
     }
 
@@ -76,14 +76,14 @@ class Plugin
             'csar-style-css',
             plugins_url('assets/css/style.css', CSAR_PLUGIN_FILE),
             [],
-            '1.1.0'
+            '1.1.1'
         );
 
         wp_enqueue_script(
             'csar-admin-js',
             plugins_url('assets/js/script.js', CSAR_PLUGIN_FILE),
             ['jquery', 'media-upload'],
-            '1.1.0',
+            '1.1.1',
             true
         );
     }

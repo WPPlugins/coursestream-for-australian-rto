@@ -231,6 +231,7 @@
     gap: 24px !important;
     width: 100% !important;
     box-sizing: border-box !important;
+    align-items: stretch !important;
 }
 
 .rto-course-grid-card {
@@ -243,6 +244,7 @@
     box-shadow: none !important;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     box-sizing: border-box !important;
+    height: 100% !important;
 }
 
 /* Flush Dark Navy Top Header Bar */
@@ -308,6 +310,7 @@
     font-weight: 600 !important;
     line-height: 1.3 !important;
     color: #1992e6 !important;
+    min-height: 2.6em !important;
 }
 
 .rto-grid-price-display {
@@ -321,6 +324,7 @@
 
 /* Crisp Bordered Campus Table */
 .rto-grid-table-wrap {
+    min-height: 112px !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 8px !important;
     overflow: hidden !important;
@@ -381,6 +385,7 @@
     gap: 28px !important;
     padding-top: 18px !important;
     border-top: 1px solid #e2e8f0 !important;
+    margin-top: auto !important;
 }
 
 .rto-grid-cta-btn-book {
@@ -1016,4 +1021,173 @@
 .rto-grid-campus-table th:last-child,
 .rto-grid-campus-table td.rto-td-fee {
     text-align: center !important;
+}
+
+.csar-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.csar-course-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.csar-course-card__title {
+    min-height: 2.7em;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.csar-course-card__actions {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+/* ==========================================================================
+   Mobile Responsive Fix for Course Details Table ([csar_course_details])
+   ========================================================================== */
+@media (max-width: 768px) {
+    .rto-course-details-table thead {
+        display: none !important;
+    }
+
+    .rto-course-details-table,
+    .rto-course-details-table tbody,
+    .rto-course-details-table tr,
+    .rto-course-details-table td {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .rto-course-details-table tr {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 12px !important;
+        padding: 12px 16px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .rto-course-details-table tbody td {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        padding: 10px 0 !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        text-align: right !important;
+        position: static !important;
+    }
+
+    /* Reset any earlier left-padding override on Course Dates */
+    .csar-details-right .rto-td-date-range {
+        padding-left: 0 !important;
+    }
+
+    .rto-course-details-table tbody td::before {
+        content: attr(data-label) !important;
+        position: static !important;
+        float: none !important;
+        font-weight: 600 !important;
+        color: #64748b !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    .rto-course-details-table tbody td.rto-td-book-action {
+        border-bottom: none !important;
+        padding: 12px 0 2px 0 !important;
+        justify-content: center !important;
+    }
+
+    .rto-course-details-table tbody td.rto-td-book-action::before {
+        display: none !important;
+    }
+
+    .rto-course-details-table tbody td.rto-td-book-action .rto-table-book-btn {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding: 11px 20px !important;
+    }
+}
+/* ==========================================================================
+   Mobile Responsive Fix for Course Ticker Marquee ([csar_course_ticker])
+   ========================================================================== */
+@media (max-width: 768px) {
+    .rto-ticker-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        width: max-content !important;
+        min-width: 390px !important;
+        max-width: none !important;
+        padding: 12px 14px !important;
+        gap: 12px !important;
+    }
+
+    .rto-card-body {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .rto-course-title {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        max-width: 250px !important;
+        font-size: 13.5px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 6px !important;
+    }
+
+    .rto-course-meta {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        font-size: 11.5px !important;
+    }
+
+    .rto-meta-item {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    .rto-course-meta .rto-meta-item + .rto-meta-item {
+        padding-left: 8px !important;
+        border-left: 1px solid #cbd5e1 !important;
+    }
+
+    .rto-card-action {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        flex-shrink: 0 !important;
+        gap: 6px !important;
+    }
+
+    .rto-book-btn {
+        padding: 7px 14px !important;
+        font-size: 12.5px !important;
+        white-space: nowrap !important;
+    }
+
+    .rto-fee-display {
+        padding: 4px 12px !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+    }
 }

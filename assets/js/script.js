@@ -268,4 +268,38 @@ jQuery(document).ready(function($) {
         fetchCourseDetailsPreview($('#csar-details-code-input').val());
     });
 
+    //Courses Grid Filter & Shortcode Generator
+    function updateCoursesGridBuilder() {
+        var mode = $('input[name="csar_grid_filter_mode"]:checked').val();
+        var $specificWrap = $('#csar-grid-specific-wrap');
+        var $shortcodeInput = $('#csar-grid-shortcode-input');
+        var $cards = $('.rto-grid-container .rto-course-grid-card');
+
+        if (mode === 'specific') {
+            $specificWrap.slideDown(150);
+            var selectedCodes = [];
+            $('.csar-grid-code-cb:checked').each(function() {
+                selectedCodes.push($(this).val());
+            });
+
+            if (selectedCodes.length > 0) {
+                $shortcodeInput.val('[csar_courses_grid codes="' + selectedCodes.join(',') + '"]');
+            } else {
+                $shortcodeInput.val('[csar_courses_grid codes=""]');
+            }
+
+            $cards.each(function() {
+                var code = String($(this).data('course-code') || '').toUpperCase();
+                $(this).toggle(selectedCodes.indexOf(code) !== -1);
+            });
+        } else {
+            $specificWrap.slideUp(150);
+            $shortcodeInput.val('[csar_courses_grid]');
+            $cards.show();
+        }
+    }
+
+    $(document).on('change', 'input[name="csar_grid_filter_mode"], .csar-grid-code-cb', updateCoursesGridBuilder);
+
+
 });
